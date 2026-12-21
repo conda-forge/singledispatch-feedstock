@@ -1,18 +1,18 @@
 schema_version: 1
 
 context:
-  version: "3.6.1"
+  version: "4.1.2"
 
 package:
   name: singledispatch
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/s/singledispatch/singledispatch-${{ version }}.tar.gz
-  sha256: 58b46ce1cc4d43af0aac3ac9a047bdb0f44e05f0b2fa2eec755863331700c865
+  url: https://files.pythonhosted.org/packages/source/s/singledispatch/singledispatch-${{ version }}.tar.gz
+  sha256: 0ad18e5a55c54a836a695a4e7c12faa05adfe88c7eeb64dcd331a4b13934c3b6
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv
 
@@ -20,12 +20,11 @@ requirements:
   host:
     - python ${{ python_min }}.*
     - pip
-    - setuptools >=42
+    - setuptools >=77
     - setuptools-scm >=3.4.1
     - wheel
   run:
     - python >=${{ python_min }}
-    - six
 
 tests:
   - python:
