@@ -1,0 +1,46 @@
+schema_version: 1
+
+context:
+  version: "4.1.2"
+
+package:
+  name: singledispatch
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/s/singledispatch/singledispatch-${{ version }}.tar.gz
+  sha256: 0ad18e5a55c54a836a695a4e7c12faa05adfe88c7eeb64dcd331a4b13934c3b6
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+    - setuptools-scm >=3.4.1
+    - wheel
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - singledispatch
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://docs.python.org/3/library/functools.html#functools.singledispatch
+  license: MIT
+  license_file: LICENSE
+  summary: This library brings functools.singledispatch from Python 3.4 to Python 2.6-3.3.
+
+extra:
+  recipe-maintainers:
+    - jakirkham
